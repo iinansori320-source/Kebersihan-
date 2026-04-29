@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kebersihan Sebagian dari Iman</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f6b3a, #4ade80);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      padding: 40px 30px;
+      border-radius: 25px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      max-width: 420px;
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      opacity: 0.95;
+      margin-bottom: 30px;
+    }
+
+    .question {
+      font-size: 1.35rem;
+      margin: 25px 0;
+      font-weight: 600;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin: 30px 0;
+    }
+
+    button {
+      padding: 14px 28px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    #btnYa {
+      background: #22c55e;
+      color: white;
+    }
+
+    #btnYa:hover {
+      background: #16a34a;
+      transform: scale(1.08);
+    }
+
+    #btnTidak {
+      background: #ef4444;
+      color: white;
+      position: absolute;
+      transition: all 0.4s ease;
+    }
+
+    .message {
+      margin-top: 30px;
+      font-size: 1.3rem;
+      line-height: 1.5;
+      min-height: 80px;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .message.show {
+      opacity: 1;
+    }
+
+    .sticker {
+      font-size: 5rem;
+      margin: 20px 0;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🧼 Kebersihan</h1>
+    <p class="subtitle">sebagian dari Iman 💚</p>
+    
+    <div class="question" id="pertanyaan">
+      Apakah kamu sudah menjaga kebersihan hari ini?
+    </div>
+
+    <div class="buttons">
+      <button id="btnYa">Ya, Alhamdulillah ✅</button>
+      <button id="btnTidak">Belum...</button>
+    </div>
+
+    <div id="message" class="message"></div>
+    <div id="sticker" class="sticker"></div>
+
+    <footer>
+      Jaga kebersihan, jaga iman ✨
+    </footer>
+  </div>
+
+  <script>
+    const btnYa = document.getElementById('btnYa');
+    const btnTidak = document.getElementById('btnTidak');
+    const message = document.getElementById('message');
+    const sticker = document.getElementById('sticker');
+    const pertanyaan = document.getElementById('pertanyaan');
+
+    const pesanPositif = [
+      "MashaAllah! Kebersihan hatimu juga pasti bersih 💚",
+      "Alhamdulillah! Allah menyukai orang-orang yang bersih ✨",
+      "Bagus sekali! Kebersihan adalah sebagian dari iman 🌿",
+      "Kamu hebat! Tetap jaga kebersihan ya, insyaAllah 🧼",
+      "Senang melihatnya! Semoga Allah berkahi usahamu 💕"
+    ];
+
+    const stikerLucu = [
+      "🧼✨",
+      "🌟🧽",
+      "💚🫧",
+      "😇🧴",
+      "🙌🌿",
+      "🧼💖"
+    ];
+
+    // Fungsi untuk memindahkan tombol "Tidak" secara acak
+    function pindahkanTombolTidak() {
+      const container = document.querySelector('.container');
+      const maxX = container.offsetWidth - btnTidak.offsetWidth - 40;
+      const maxY = container.offsetHeight - btnTidak.offsetHeight - 100;
+
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY + 50;
+
+      btnTidak.style.left = `${randomX}px`;
+      btnTidak.style.top = `${randomY}px`;
+    }
+
+    // Saat tombol "Tidak" disentuh/diklik
+    btnTidak.addEventListener('click', () => {
+      pindahkanTombolTidak();
+    });
+
+    // Saat tombol "Ya" ditekan
+    btnYa.addEventListener('click', () => {
+      // Hilangkan pertanyaan dan tombol
+      pertanyaan.style.display = 'none';
+      btnYa.style.display = 'none';
+      btnTidak.style.display = 'none';
+
+      // Tampilkan pesan acak
+      const randomMsg = pesanPositif[Math.floor(Math.random() * pesanPositif.length)];
+      message.textContent = randomMsg;
+      message.classList.add('show');
+
+      // Tampilkan stiker lucu
+      const randomSticker = stikerLucu[Math.floor(Math.random() * stikerLucu.length)];
+      sticker.textContent = randomSticker;
+    });
+
+    // Inisialisasi posisi tombol Tidak
+    window.addEventListener('load', () => {
+      btnTidak.style.position = 'absolute';
+      pindahkanTombolTidak();
+    });
+
+    // Bonus: tombol Tidak juga bergerak saat mouse mendekat (efek lebih lucu)
+    document.addEventListener('mousemove', (e) => {
+      const rect = btnTidak.getBoundingClientRect();
+      const distanceX = e.clientX - (rect.left + rect.width/2);
+      const distanceY = e.clientY - (rect.top + rect.height/2);
+      const distance = Math.sqrt(distanceX*distanceX + distanceY*distanceY);
+
+      if (distance < 150) {
+        pindahkanTombolTidak();
+      }
+    });
+  </script>
+</body>
+</html>
